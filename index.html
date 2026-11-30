@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classroom Seating Plan Maker — Arrange Desks &amp; Students | SP Seat Planner — SP Siam Ahmed Project</title>
+<meta name="description" content="Plan classroom seating in your browser: build a room, add students, drag them to desks, shuffle seats at random and print the layout. An SP Siam Ahmed project.">
+<link rel="canonical" href="https://spiamahmed69.github.io/sp-seat-planner/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="SP Siam Ahmed">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Classroom Seating Plan Maker | SP Seat Planner — SP Siam Ahmed Project">
+<meta property="og:description" content="Build a classroom, place students on desks, shuffle seating at random and print the finished layout. Free, no sign-up, saved on your device.">
+<meta property="og:url" content="https://spiamahmed69.github.io/sp-seat-planner/">
+<meta property="og:image" content="https://spiamahmed69.github.io/sp-seat-planner/favicon.svg">
+<meta property="og:site_name" content="SP Seat Planner">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Classroom Seating Plan Maker | SP Seat Planner — SP Siam Ahmed Project">
+<meta name="twitter:description" content="Arrange desks and students, shuffle seats at random, and print your classroom layout. Free, no sign-up.">
+<meta name="theme-color" content="#123F28">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"SP Seat Planner","url":"https://spiamahmed69.github.io/sp-seat-planner/","description":"A classroom seating plan maker: build rooms, place students on desks, shuffle seating at random, and print the layout. Data is saved on the user's own device.","applicationCategory":"EducationalApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"SP Siam Ahmed","jobTitle":"Full Stack Web Developer","worksFor":{"@type":"Organization","name":"Nlith Agency","url":"https://nlith-agency.netlify.app/"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spiamahmed69.github.io/sp-seat-planner/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#planner">Skip to the seat planner</a>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#123F28" stroke-width="1.9" aria-hidden="true"><rect x="3" y="7" width="18" height="9" rx="2"/><path d="M6 16v3M18 16v3M9 7V4h6v3"/></svg></span><span><b>SP Seat Planner</b><span>Every seat, planned in minutes</span></span></a>
+<nav class="main-nav" aria-label="Main navigation">
+<a href="index.html" aria-current="page">Planner</a><a href="features.html">Features</a><a href="how-to.html">How to use</a><a href="faq.html">FAQ</a><a href="developer.html">Developer</a>
+</nav>
+</div></header>
+
+<main>
+<section class="hero wrap">
+<p class="kicker">Classroom seating plans · Free · No sign-up</p>
+<h1>Arrange your classroom before the bell rings</h1>
+<p class="lead">Build the room, add your students, and place them on desks by dragging or tapping. Shuffle the whole class in one click, keep chosen pairs together or apart, then print the finished plan for the staff room wall.</p>
+<div class="hero-actions">
+<a class="btn warm" href="#planner">Start planning</a>
+<a class="btn ghost" href="how-to.html">How it works</a>
+</div>
+</section>
+
+<div class="wrap planner" id="planner">
+  <!-- Controls -->
+  <div>
+    <section class="panel" aria-labelledby="rooms-h">
+      <h2 id="rooms-h">Rooms &amp; classes</h2>
+      <div class="field"><label for="roomSelect">Current room</label>
+        <select id="roomSelect"></select></div>
+      <div class="toolbar">
+        <button class="btn small-btn" id="newRoomBtn" type="button">New room</button>
+        <button class="chip-btn" id="renameRoomBtn" type="button">Rename</button>
+        <button class="chip-btn" id="deleteRoomBtn" type="button">Delete</button>
+      </div>
+      <p class="hint">Rooms are saved in this browser only, under a name you choose. Nothing is uploaded anywhere.</p>
+      <div class="stat-row" aria-label="Room totals">
+        <div class="stat"><b id="countDesks">0</b><span>Desks</span></div>
+        <div class="stat"><b id="countAssigned">0</b><span>Seated</span></div>
+        <div class="stat"><b id="countUnassigned">0</b><span>Unassigned</span></div>
+      </div>
+      <p class="notice" id="notice" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="layout-h">
+      <h2 id="layout-h">Room layout</h2>
+      <div class="field"><label for="roomName">Room name</label><input id="roomName" type="text" maxlength="40"></div>
+      <h3>Layout</h3>
+      <div class="preset-row">
+        <button class="preset" type="button" data-layout="rows" aria-pressed="true"><b>Rows</b><span>Classic forward-facing rows</span></button>
+        <button class="preset" type="button" data-layout="pairs" aria-pressed="false"><b>Pairs</b><span>Two desks side by side</span></button>
+        <button class="preset" type="button" data-layout="groups" aria-pressed="false"><b>Groups</b><span>Clusters of four desks</span></button>
+        <button class="preset" type="button" data-layout="u-shape" aria-pressed="false"><b>U-shape</b><span>Desks around the edge</span></button>
+      </div>
+      <h3>Size</h3>
+      <div class="field-row">
+        <div class="field"><label for="rowsInput">Rows (1–10)</label><input id="rowsInput" type="number" min="1" max="10" value="5"></div>
+        <div class="field"><label for="colsInput">Columns (1–10)</label><input id="colsInput" type="number" min="1" max="10" value="6"></div>
+      </div>
+      <button class="btn small-btn" id="applySizeBtn" type="button">Apply size</button>
+      <p class="hint">Changing the layout or size keeps seat assignments where the new layout has the same seats; students who lose their seat move back to the unassigned list.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="students-h">
+      <h2 id="students-h">Students</h2>
+      <div class="field"><label for="newStudent">Add a student (name only)</label>
+        <input id="newStudent" type="text" maxlength="40" placeholder="e.g. Rahim Uddin" autocomplete="off"></div>
+      <button class="btn small-btn" id="addStudentBtn" type="button">Add student</button>
+      <button class="chip-btn" id="clearStudentsBtn" type="button">Clear all students</button>
+      <p class="hint">Only names are stored, on this device. Tap a student, then tap a desk to seat them — or drag them onto a desk.</p>
+      <div class="empty" id="studentEmpty">No students in this class yet. Add the first name above to begin.</div>
+      <ul class="student-list" id="studentList"></ul>
+      <div class="empty" id="unassignedEmpty" style="display:none">Everyone is seated. Well done — every student has a desk.</div>
+    </section>
+
+    <section class="panel" aria-labelledby="random-h">
+      <h2 id="random-h">Random seating</h2>
+      <div class="field">
+        <label><input type="radio" name="shuffleMode" value="all" checked> Shuffle everyone</label><br>
+        <label><input type="radio" name="shuffleMode" value="fill"> Fill empty desks only</label>
+      </div>
+      <button class="btn warm" id="randomBtn" type="button">Shuffle seats at random</button>
+      <p class="hint">The shuffler tries 400 random arrangements and keeps the best one for your pairs below. When a rule cannot be satisfied by the room, the message after shuffling says so plainly.</p>
+      <h3>Keep together</h3>
+      <div class="pair-row">
+        <div class="field"><label for="togetherA">Student 1</label><select id="togetherA"></select></div>
+        <div class="field"><label for="togetherB">Student 2</label><select id="togetherB"></select></div>
+        <button class="btn small-btn" id="addTogetherBtn" type="button">Add</button>
+      </div>
+      <ul class="pair-list" id="togetherList"></ul>
+      <div class="empty" id="togetherEmpty">No keep-together pairs yet.</div>
+      <h3>Keep apart</h3>
+      <div class="pair-row">
+        <div class="field"><label for="apartA">Student 1</label><select id="apartA"></select></div>
+        <div class="field"><label for="apartB">Student 2</label><select id="apartB"></select></div>
+        <button class="btn small-btn" id="addApartBtn" type="button">Add</button>
+      </div>
+      <ul class="pair-list" id="apartList"></ul>
+      <div class="empty" id="apartEmpty">No keep-apart pairs yet.</div>
+    </section>
+
+    <section class="panel" aria-labelledby="save-h">
+      <h2 id="save-h">Save, print &amp; share</h2>
+      <div class="toolbar">
+        <button class="btn" id="printBtn" type="button">Print layout</button>
+        <button class="btn ghost" id="exportBtn" type="button">Export JSON</button>
+      </div>
+      <p class="hint">Export downloads this room as a JSON file. Import it back on any device with the button below.</p>
+      <div class="field"><label for="importInput">Import a saved room (JSON)</label><input id="importInput" class="hidden-file" type="file" accept=".json,application/json">
+      <button class="chip-btn" type="button" onclick="document.getElementById('importInput').click()">Choose a JSON file</button></div>
+      <button class="btn danger small-btn" id="clearAllBtn" type="button">Clear all seats</button>
+    </section>
+  </div>
+
+  <!-- Room board -->
+  <div>
+    <section class="board-wrap" aria-labelledby="boardTitle">
+      <div class="board-head">
+        <h2 id="boardTitle">Classroom</h2>
+        <button class="btn small-btn" type="button" onclick="window.print()">Print</button>
+      </div>
+      <p class="print-title" id="printTitle">Seating Plan</p>
+      <div class="teacher-desk">TEACHER'S DESK</div>
+      <div class="room-scroll"><div class="room" id="roomBoard"></div></div>
+      <div class="legend">
+        <span><i style="background:#1B5E3B"></i>Occupied desk</span>
+        <span><i style="background:#FBF6EA;border:1px dashed #B9AE8E"></i>Empty desk</span>
+        <span><i style="background:#E9A319"></i>Selected / drop target</span>
+      </div>
+      <p class="hint">How to seat someone: tap a student in the list, then tap a desk. To move a seated student, tap their desk, then tap the new desk. Drag and drop works the same way. The × on a desk sends that student back to the unassigned list.</p>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer class="site-footer"><div class="footer-inner">
+<div><h3>SP Seat Planner</h3><p>Free classroom seating plan maker. Your rooms and students are saved only in your own browser.</p></div>
+<div><h3>Explore</h3><ul class="footer-nav"><li><a href="index.html">Planner</a></li><li><a href="features.html">Features</a></li><li><a href="how-to.html">How to use</a></li><li><a href="faq.html">FAQ</a></li><li><a href="developer.html">Developer</a></li></ul></div>
+<div><h3>Project</h3><p><a href="https://github.com/spiamahmed69/sp-seat-planner">View on GitHub</a></p><p><a href="https://github.com/spiamahmed69">SP Siam Ahmed Projects</a></p></div>
+</div><div class="footer-bottom">Developed by SP Siam Ahmed — Full Stack Web Developer, CEO Nlith Agency. Project by <a href="https://nlith-agency.netlify.app/">Nlith Agency</a>.</div></footer>
+<script src="js/app.js"></script>
+</body>
+</html>
