@@ -1,0 +1,36 @@
+/* SP Seat Planner — responsive */
+@media (max-width: 960px){
+  .planner{grid-template-columns:1fr}
+  .feature-grid{grid-template-columns:1fr}
+}
+@media (max-width: 640px){
+  h1{font-size:1.9rem}
+  .hero h1{font-size:2rem}
+  .hero{padding:1.4rem 0 .8rem}
+  .header-inner{padding:.7rem .9rem}
+  .main-nav{margin-left:0;width:100%;gap:.15rem}
+  .main-nav a{padding:.4rem .6rem;font-size:.88rem}
+  .desk{width:96px;min-height:76px}
+  .room.u-shape .desk{width:88px}
+  .field-row{grid-template-columns:1fr 1fr}
+  .preset-row{grid-template-columns:1fr 1fr}
+  .stat-row{grid-template-columns:repeat(3,1fr)}
+  .content article{padding:1.1rem}
+  .btn{padding:.55rem .95rem}
+}
+@media (max-width: 400px){
+  .desk{width:86px;min-height:70px}
+  .room{gap:.5rem}
+  .pair-row{grid-template-columns:1fr 1fr}
+}
+@media print{
+  body::before{display:none}
+  .site-header,.site-footer,.panel,.hero,.toolbar,.board-head .btn,.legend{display:none !important}
+  body{background:#fff}
+  .planner{display:block}
+  .board-wrap{border:1px solid #999;box-shadow:none}
+  .teacher-desk{background:#fff;color:#000;border:2px solid #000}
+  .desk{border-color:#000;break-inside:avoid}
+  .print-title{display:block !important;font-family:Georgia,serif;font-size:1.4rem;text-align:center;margin-bottom:.5rem}
+}
+.print-title{display:none}
